@@ -1,25 +1,26 @@
-"""Validated entry writer."""
+"""Crickets over an empty trading floor, written as one glyph."""
 import os
 from pathlib import Path
 
-ENTRY = '🦗'
-MAX_CHARS = 280
+PICK = '🦗'
+LIMIT = 280
 
 
-def checked_entry() -> str:
-    text = ENTRY.strip()
-    assert text, "entry must not be empty"
-    assert "\n" not in text, "entry must be one line"
-    assert len(text) <= MAX_CHARS, "entry exceeds the gate limit"
-    return text
+def validated() -> str:
+    value = PICK.strip()
+    assert value, "glyph missing"
+    assert "\n" not in value, "single line only"
+    assert len(value) <= LIMIT, "over the gate limit"
+    return value
 
 
-def write_entry() -> Path:
-    destination = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(checked_entry() + "\n", encoding="utf-8")
-    return destination
+def publish() -> Path:
+    # Silence, checked against the gate before it is written out.
+    where = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+    where.parent.mkdir(parents=True, exist_ok=True)
+    where.write_text(validated() + "\n", encoding="utf-8")
+    return where
 
 
 if __name__ == "__main__":
-    write_entry()
+    publish()
